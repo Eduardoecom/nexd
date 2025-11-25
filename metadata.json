@@ -1,0 +1,7 @@
+{
+  "name": "Copy of appcompletamente pronto precisando atualizar mapa tentando",
+  "description": "An advanced ride-sharing application that directly connects drivers and passengers. Features intelligent ride estimations, real-time tracking, and network management for a seamless mobility experience.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

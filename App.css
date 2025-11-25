@@ -1,0 +1,95 @@
+:root {
+  --background-start: #2c3e50;
+  --background-end: #1a252f;
+  --surface: rgba(255, 255, 255, 0.05);
+  --primary-accent: #22c55e;
+  --secondary-accent: #3b82f6;
+  --danger-accent: #ef4444;
+  --warning-accent: #eab308;
+  --text-primary: #7dd3fc;
+  --text-secondary: #94a3b8;
+  --glow-color: rgba(34, 197, 94, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background-end);
+  background-image: radial-gradient(circle at center, var(--background-start) 0%, var(--background-end) 100%);
+  color: var(--text-primary);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Transições Suaves Globais */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Scrollbar Customizada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-end);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--surface);
+  border-radius: 10px;
+  border: 2px solid var(--background-end);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary-accent);
+}
+
+/* Animações Globais */
+
+/* Fade In Simples */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out both;
+}
+
+/* Pulsação Sutil (para logos e ícones de status) */
+@keyframes subtle-pulse {
+  0%, 100% { filter: drop-shadow(0 0 8px var(--glow-color)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 16px var(--glow-color)); transform: scale(1.05); }
+}
+.animate-subtle-pulse {
+  animation: subtle-pulse 3s infinite ease-in-out;
+}
+
+/* Scale Up (para Modais) */
+@keyframes scale-up {
+  0% { transform: scale(0.9) translateY(20px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.animate-scale-up {
+  animation: scale-up 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+/* Slide In Right (para Notificações) */
+@keyframes slide-in-right {
+  0% { transform: translateX(100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+.animate-slide-in-right {
+  animation: slide-in-right 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+
+/* Utilitários de Vidro (Glassmorphism) */
+.glass-panel {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
